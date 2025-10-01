@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=2]
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.2, 0.8, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="CeilingMaterial"]
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+
+[sub_resource type="Shader" id="GridShader"]
+code = "shader_type spatial;\nuniform float grid_size = 10.0;\nuniform float line_width = 0.02;\nuniform vec3 line_color : source_color = vec3(0.5, 0.5, 0.5);\nuniform vec3 bg_color : source_color = vec3(1.0, 1.0, 1.0);\n\nvoid fragment() {\n  if (mod(UV.x * grid_size, 1.0) < line_width || mod(UV.y * grid_size, 1.0) < line_width) {\n    ALBEDO = line_color;\n  } else {\n    ALBEDO = bg_color;\n  }\n}"
+
+[sub_resource type="ShaderMaterial" id="GridMaterial"]
+shader = SubResource("GridShader")
+
+[node name="Scene" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.5, -5)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 3, 3)
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+size = Vector3(20, 0.1, 20)
+material = SubResource("FloorMaterial")
+
+[node name="Ceiling" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.05, 0)
+size = Vector3(20, 0.1, 20)
+material = SubResource("CeilingMaterial")
+
+[node name="BackWall" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -10.05)
+size = Vector3(20, 10, 0.1)
+material = SubResource("GridMaterial")
+
+[node name="FrontWall" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 10.05)
+size = Vector3(20, 10, 0.1)
+material = SubResource("GridMaterial")
+
+[node name="LeftWall" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.05, 5, 0)
+size = Vector3(0.1, 10, 20)
+material = SubResource("GridMaterial")
+
+[node name="RightWall" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.05, 5, 0)
+size = Vector3(0.1, 10, 20)
+material = SubResource("GridMaterial")
