@@ -1,12 +1,8 @@
-[gd_scene load_steps=8 format=2]
+[gd_scene load_steps=8 format=3 uid="uid://d3e80oa7jbwsg"]
 
-[ext_resource type="Script" path="res://Target.gd" id="1"]
-
-[ext_resource type="Script" path="res://TargetManager.gd" id="2"]
-
-[ext_resource type="Script" path="res://CameraController.gd" id="3"]
-
-[ext_resource type="Script" path="res://UIController.gd" id="4"]
+[ext_resource type="Script" uid="uid://ns0l53lfm7t" path="res://TargetManager.gd" id="2"]
+[ext_resource type="Script" uid="uid://bueqtidmxqw0o" path="res://CameraController.gd" id="3"]
+[ext_resource type="Script" uid="uid://cjstgmeuselct" path="res://UIController.gd" id="4"]
 
 [sub_resource type="StandardMaterial3D" id="FloorMaterial"]
 albedo_color = Color(0.2, 0.8, 0.2, 1)
@@ -15,15 +11,33 @@ albedo_color = Color(0.2, 0.8, 0.2, 1)
 albedo_color = Color(0.9, 0.9, 0.9, 1)
 
 [sub_resource type="Shader" id="GridShader"]
-code = "shader_type spatial;\nuniform float grid_size = 10.0;\nuniform float line_width = 0.02;\nuniform vec3 line_color : source_color = vec3(0.5, 0.5, 0.5);\nuniform vec3 bg_color : source_color = vec3(1.0, 1.0, 1.0);\n\nvoid fragment() {\n  if (mod(UV.x * grid_size, 1.0) < line_width || mod(UV.y * grid_size, 1.0) < line_width) {\n    ALBEDO = line_color;\n  } else {\n    ALBEDO = bg_color;\n  }\n}"
+code = "shader_type spatial;
+uniform float grid_size = 10.0;
+uniform float line_width = 0.02;
+uniform vec3 line_color : source_color = vec3(0.5, 0.5, 0.5);
+uniform vec3 bg_color : source_color = vec3(1.0, 1.0, 1.0);
+
+void fragment() {
+  if (mod(UV.x * grid_size, 1.0) < line_width || mod(UV.y * grid_size, 1.0) < line_width) {
+    ALBEDO = line_color;
+  } else {
+    ALBEDO = bg_color;
+  }
+}"
 
 [sub_resource type="ShaderMaterial" id="GridMaterial"]
+render_priority = 0
 shader = SubResource("GridShader")
+shader_parameter/grid_size = 10.0
+shader_parameter/line_width = 0.02
+shader_parameter/line_color = Color(0.5, 0.5, 0.5, 1)
+shader_parameter/bg_color = Color(1, 1, 1, 1)
 
 [node name="Scene" type="Node3D"]
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.5, -8)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 5, -8)
+fov = 60.0
 script = ExtResource("3")
 
 [node name="TargetManager" type="Node" parent="."]
@@ -69,19 +83,18 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("4")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -75.0
-offset_right = 150.0
-offset_bottom = 75.0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_bottom = 200.0
+grow_horizontal = 0
 
 [node name="TargetLabel" type="Label" parent="CanvasLayer/Control/VBoxContainer"]
 layout_mode = 2

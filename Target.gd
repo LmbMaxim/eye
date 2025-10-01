@@ -7,6 +7,7 @@ extends Node3D
 
 var time: float = 0.0
 var initial_position: Vector3
+var spawn_timer: float = 0.0
 
 func _ready():
 	$MeshInstance3D.scale = Vector3(size, size, size)
@@ -29,8 +30,14 @@ func _process(delta):
 			position.x = initial_position.x + sin(time * speed * 2) * 5
 			position.z = initial_position.z + time * speed
 		"random":
-			if randf() < spawn_rate * delta:
-				position = Vector3(randf_range(-9, 9), randf_range(1, 9), randf_range(-9, 9))
+			spawn_timer += delta
+			if spawn_timer > 1.0 / spawn_rate:
+				position = Vector3(randf_range(-9, 9), randf_range(0.5, 9.5), randf_range(-9, 9))
+				spawn_timer = 0.0
 		# Add more custom motions here
 		_:
 			pass  # Static
+
+	position.x = clamp(position.x, -4.0, 4.0)
+	position.y = clamp(position.y, 0.5, 8.0)
+	position.z = clamp(position.z, 0.0, 9.0)
