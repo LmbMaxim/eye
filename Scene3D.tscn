@@ -78,29 +78,32 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -50.0
-offset_right = 100.0
-offset_bottom = 50.0
+offset_left = -150.0
+offset_top = -75.0
+offset_right = 150.0
+offset_bottom = 75.0
 
-[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer"]
+[node name="TargetLabel" type="Label" parent="CanvasLayer/Control/VBoxContainer"]
 layout_mode = 2
-text = "Select Motion"
+text = "Select Target Motion"
 
-[node name="OptionButton" type="OptionButton" parent="CanvasLayer/Control/VBoxContainer"]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer"]
+[node name="TargetOptionButton" type="OptionButton" parent="CanvasLayer/Control/VBoxContainer"]
 layout_mode = 2
 
-[node name="EasyButton" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer"]
+[node name="CameraLabel" type="Label" parent="CanvasLayer/Control/VBoxContainer"]
 layout_mode = 2
-text = "Easy"
+text = "Select Camera Motion"
 
-[node name="MediumButton" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer"]
+[node name="CameraOptionButton" type="OptionButton" parent="CanvasLayer/Control/VBoxContainer"]
 layout_mode = 2
-text = "Medium"
 
-[node name="HardButton" type="Button" parent="CanvasLayer/Control/VBoxContainer/HBoxContainer"]
+[node name="DifficultyLabel" type="Label" parent="CanvasLayer/Control/VBoxContainer"]
 layout_mode = 2
-text = "Hard"
+text = "Select Difficulty"
+
+[node name="DifficultyOptionButton" type="OptionButton" parent="CanvasLayer/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="CanvasLayer/Control/VBoxContainer"]
+layout_mode = 2
+text = "Start"
