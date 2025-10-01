@@ -2,7 +2,10 @@ extends Node3D
 
 @export var speed: float = 1.0
 @export var motion_type: String = "horizontal"
-@export var size: float = 1.0
+@export var size: float = 1.0:
+	set(value):
+		size = value
+		$MeshInstance3D.scale = Vector3(size, size, size)
 @export var spawn_rate: float = 1.0  # For random motion
 
 var time: float = 0.0
