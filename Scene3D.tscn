@@ -5,10 +5,8 @@
 [ext_resource type="Script" uid="uid://cjstgmeuselct" path="res://UIController.gd" id="4"]
 
 [sub_resource type="StandardMaterial3D" id="FloorMaterial"]
-albedo_color = Color(0.2, 0.8, 0.2, 1)
 
 [sub_resource type="StandardMaterial3D" id="CeilingMaterial"]
-albedo_color = Color(0.9, 0.9, 0.9, 1)
 
 [sub_resource type="Shader" id="GridShader"]
 code = "shader_type spatial;
@@ -43,8 +41,10 @@ script = ExtResource("3")
 [node name="TargetManager" type="Node" parent="."]
 script = ExtResource("2")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 3, 3)
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.857213, -8.947102)
+light_energy = 10.0
+omni_range = 50.0
 
 [node name="Floor" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
