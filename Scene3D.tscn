@@ -23,7 +23,7 @@ shader = SubResource("GridShader")
 [node name="Scene" type="Node3D"]
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.5, -5)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.5, -8)
 script = ExtResource("3")
 
 [node name="TargetManager" type="Node" parent="."]
@@ -97,12 +97,35 @@ text = "Select Camera Motion"
 [node name="CameraOptionButton" type="OptionButton" parent="CanvasLayer/Control/VBoxContainer"]
 layout_mode = 2
 
-[node name="DifficultyLabel" type="Label" parent="CanvasLayer/Control/VBoxContainer"]
+[node name="SizeHBox" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer"]
 layout_mode = 2
-text = "Select Difficulty"
 
-[node name="DifficultyOptionButton" type="OptionButton" parent="CanvasLayer/Control/VBoxContainer"]
+[node name="SizeLabel" type="Label" parent="CanvasLayer/Control/VBoxContainer/SizeHBox"]
 layout_mode = 2
+text = "Size"
+
+[node name="SizeMinusButton" type="Button" parent="CanvasLayer/Control/VBoxContainer/SizeHBox"]
+layout_mode = 2
+text = "-"
+
+[node name="SizePlusButton" type="Button" parent="CanvasLayer/Control/VBoxContainer/SizeHBox"]
+layout_mode = 2
+text = "+"
+
+[node name="SpeedHBox" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="CanvasLayer/Control/VBoxContainer/SpeedHBox"]
+layout_mode = 2
+text = "Speed"
+
+[node name="SpeedMinusButton" type="Button" parent="CanvasLayer/Control/VBoxContainer/SpeedHBox"]
+layout_mode = 2
+text = "-"
+
+[node name="SpeedPlusButton" type="Button" parent="CanvasLayer/Control/VBoxContainer/SpeedHBox"]
+layout_mode = 2
+text = "+"
 
 [node name="StartButton" type="Button" parent="CanvasLayer/Control/VBoxContainer"]
 layout_mode = 2

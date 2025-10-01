@@ -2,20 +2,22 @@ extends Control
 
 @onready var target_option_button = $VBoxContainer/TargetOptionButton
 @onready var camera_option_button = $VBoxContainer/CameraOptionButton
-@onready var difficulty_option_button = $VBoxContainer/DifficultyOptionButton
+@onready var size_minus_button = $VBoxContainer/SizeHBox/SizeMinusButton
+@onready var size_plus_button = $VBoxContainer/SizeHBox/SizePlusButton
+@onready var speed_minus_button = $VBoxContainer/SpeedHBox/SpeedMinusButton
+@onready var speed_plus_button = $VBoxContainer/SpeedHBox/SpeedPlusButton
 @onready var start_button = $VBoxContainer/StartButton
 
 var target_manager
 var camera_controller
 var selected_target_motion = ""
 var selected_camera_motion = ""
-var selected_speed: float = 1.0
-var selected_size: float = 1.0
+var current_speed: float = 1.0
+var current_size: float = 1.0
 
 func _ready():
     target_manager = get_node("../../TargetManager")
     camera_controller = get_node("../../Camera3D")
-    difficulty_option_button.visible = false
     start_button.visible = false
 
     # Populate target option button
@@ -28,15 +30,13 @@ func _ready():
     for motion in camera_motions:
         camera_option_button.add_item(motion)
 
-    # Populate difficulty option button
-    var difficulties = ["Easy", "Medium", "Hard"]
-    for diff in difficulties:
-        difficulty_option_button.add_item(diff)
-
     # Connect signals
     target_option_button.connect("item_selected", Callable(self, "_on_target_selected"))
     camera_option_button.connect("item_selected", Callable(self, "_on_camera_selected"))
-    difficulty_option_button.connect("item_selected", Callable(self, "_on_difficulty_selected"))
+    size_minus_button.connect("pressed", Callable(self, "_on_size_minus"))
+    size_plus_button.connect("pressed", Callable(self, "_on_size_plus"))
+    speed_minus_button.connect("pressed", Callable(self, "_on_speed_minus"))
+    speed_plus_button.connect("pressed", Callable(self, "_on_speed_plus"))
     start_button.connect("pressed", Callable(self, "_on_start_pressed"))
 
     # Trigger initial selections
@@ -45,31 +45,29 @@ func _ready():
 
 func _on_target_selected(index):
     selected_target_motion = target_option_button.get_item_text(index)
-    check_show_difficulty()
+    check_show_controls()
 
 func _on_camera_selected(index):
     selected_camera_motion = camera_option_button.get_item_text(index)
-    check_show_difficulty()
+    check_show_controls()
 
-func check_show_difficulty():
+func check_show_controls():
     if selected_target_motion != "" and selected_camera_motion != "":
-        difficulty_option_button.visible = true
+        start_button.visible = true
 
-func _on_difficulty_selected(index):
-    var difficulty = difficulty_option_button.get_item_text(index)
-    match difficulty:
-        "Easy":
-            selected_speed = 0.5
-            selected_size = 1.5
-        "Medium":
-            selected_speed = 1.0
-            selected_size = 1.0
-        "Hard":
-            selected_speed = 2.0
-            selected_size = 0.5
-    start_button.visible = true
+func _on_size_minus():
+    current_size = max(0.5, current_size - 0.1)
+
+func _on_size_plus():
+    current_size = min(2.0, current_size + 0.1)
+
+func _on_speed_minus():
+    current_speed = max(0.1, current_speed - 0.1)
+
+func _on_speed_plus():
+    current_speed = min(3.0, current_speed + 0.1)
 
 func _on_start_pressed():
     camera_controller.camera_motion = selected_camera_motion
-    target_manager.start_level(selected_target_motion, selected_speed, selected_size, selected_speed)  # spawn_rate = speed for random
+    target_manager.start_level(selected_target_motion, current_speed, current_size, current_speed)  # spawn_rate = speed for random
 
