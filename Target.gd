@@ -31,7 +31,7 @@ func _process(delta):
 			position.y = initial_position.y + sin(time * speed) * 3.0
 		"zigzag":
 			position.x = initial_position.x + sin(time * speed * 2) * 5
-			position.y = initial_position.y + time * speed
+			position.y = initial_position.y + sin(time * speed) * 3.0
 		"random":
 			spawn_timer += delta
 			if spawn_timer > 1.0 / spawn_rate:
