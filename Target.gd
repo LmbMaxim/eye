@@ -2,7 +2,7 @@ extends Node3D
 
 @export var speed: float = 1.0
 @export var motion_type: String = "horizontal"
-@export var size: float = 1.0:
+@export var size: float = 10.0:
 	set(value):
 		size = value
 		$MeshInstance3D.scale = Vector3(size, size, size)
@@ -20,7 +20,7 @@ func _process(delta):
 	time += delta
 	match motion_type:
 		"horizontal":
-			position.x += speed * delta
+			position.x = initial_position.x + sin(time * speed) * 4.0
 		"vertical":
 			position.y += speed * delta
 		"infinity":

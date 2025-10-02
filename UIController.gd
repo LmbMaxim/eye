@@ -13,7 +13,7 @@ var camera_controller
 var selected_target_motion = ""
 var selected_camera_motion = ""
 var current_speed: float = 1.0
-var current_size: float = 1.5
+var current_size: float = 10.0
 
 func _ready():
 	target_manager = get_node("../../TargetManager")
