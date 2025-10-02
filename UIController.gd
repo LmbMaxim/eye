@@ -56,13 +56,13 @@ func check_show_controls():
 		start_button.visible = true
 
 func _on_size_minus():
-	current_size = max(1.5, current_size - 1.0)
+	current_size = max(1.5, current_size - 2.0)
 	if selected_target_motion != "" and selected_camera_motion != "":
 		spawn()
 	update_target()
 
 func _on_size_plus():
-	current_size = min(12.0, current_size + 1.0)
+	current_size = min(30.0, current_size + 2.0)
 	if selected_target_motion != "" and selected_camera_motion != "":
 		spawn()
 	update_target()
