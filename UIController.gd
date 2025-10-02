@@ -12,7 +12,7 @@ var target_manager
 var camera_controller
 var selected_target_motion = ""
 var selected_camera_motion = ""
-var current_speed: float = 1.0
+var current_speed: float = 6.0
 var current_size: float = 10.0
 
 func _ready():
@@ -68,13 +68,13 @@ func _on_size_plus():
 	update_target()
 
 func _on_speed_minus():
-	current_speed = max(0.1, current_speed - 0.5)
+	current_speed = max(1.0, current_speed - 0.5)
 	if selected_target_motion != "" and selected_camera_motion != "":
 		spawn()
 	update_target()
 
 func _on_speed_plus():
-	current_speed = min(3.0, current_speed + 0.5)
+	current_speed = min(7.0, current_speed + 0.5)
 	if selected_target_motion != "" and selected_camera_motion != "":
 		spawn()
 	update_target()

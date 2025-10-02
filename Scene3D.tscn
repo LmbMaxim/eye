@@ -31,7 +31,13 @@ shader_parameter/line_width = 0.02
 shader_parameter/line_color = Color(0.5, 0.5, 0.5, 1)
 shader_parameter/bg_color = Color(1, 1, 1, 1)
 
+[sub_resource type="Environment" id="Environment"]
+motion_blur_enabled = false
+
 [node name="Scene" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 5, -8)
@@ -59,22 +65,22 @@ material = SubResource("CeilingMaterial")
 [node name="BackWall" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -10.05)
 size = Vector3(20, 10, 0.1)
-material = SubResource("GridMaterial")
+material = SubResource("FloorMaterial")
 
 [node name="FrontWall" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 10.05)
 size = Vector3(20, 10, 0.1)
-material = SubResource("GridMaterial")
+material = SubResource("FloorMaterial")
 
 [node name="LeftWall" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.05, 5, 0)
 size = Vector3(0.1, 10, 20)
-material = SubResource("GridMaterial")
+material = SubResource("FloorMaterial")
 
 [node name="RightWall" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.05, 5, 0)
 size = Vector3(0.1, 10, 20)
-material = SubResource("GridMaterial")
+material = SubResource("FloorMaterial")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

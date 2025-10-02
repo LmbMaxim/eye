@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var speed: float = 1.0
+@export var speed: float = 6.0
 @export var motion_type: String = "horizontal"
 @export var size: float = 10.0:
 	set(value):
@@ -22,7 +22,7 @@ func _process(delta):
 		"horizontal":
 			position.x = initial_position.x + sin(time * speed) * 4.0
 		"vertical":
-			position.y += speed * delta
+			position.y = initial_position.y + sin(time * speed) * 2.5
 		"infinity":
 			position.x = initial_position.x + sin(time * speed) * 5
 			position.z = initial_position.z + cos(time * speed * 2) * 5
