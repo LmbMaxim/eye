@@ -11,7 +11,8 @@ albedo_color = Color(1, 0, 0, 1)
 transparency = 0
 cull_mode = 0
 blend_mode = 0
-render_priority = 1
+render_priority = 2
+depth_prepass = true
 
 [node name="Target" type="Node3D"]
 script = ExtResource("1")

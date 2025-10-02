@@ -6,6 +6,8 @@ extends Control
 @onready var size_plus_button = $VBoxContainer/SizeHBox/SizePlusButton
 @onready var speed_minus_button = $VBoxContainer/SpeedHBox/SpeedMinusButton
 @onready var speed_plus_button = $VBoxContainer/SpeedHBox/SpeedPlusButton
+@onready var camera_speed_minus_button = $VBoxContainer/CameraSpeedHBox/CameraSpeedMinusButton
+@onready var camera_speed_plus_button = $VBoxContainer/CameraSpeedHBox/CameraSpeedPlusButton
 @onready var start_button = $VBoxContainer/StartButton
 
 var target_manager
@@ -13,6 +15,7 @@ var camera_controller
 var selected_target_motion = ""
 var selected_camera_motion = ""
 var current_speed: float = 6.0
+var current_camera_speed: float = 1.0
 var current_size: float = 10.0
 
 func _ready():
@@ -37,6 +40,8 @@ func _ready():
 	size_plus_button.connect("pressed", Callable(self, "_on_size_plus"))
 	speed_minus_button.connect("pressed", Callable(self, "_on_speed_minus"))
 	speed_plus_button.connect("pressed", Callable(self, "_on_speed_plus"))
+	camera_speed_minus_button.connect("pressed", Callable(self, "_on_camera_speed_minus"))
+	camera_speed_plus_button.connect("pressed", Callable(self, "_on_camera_speed_plus"))
 	start_button.connect("pressed", Callable(self, "_on_start_pressed"))
 
 	# Trigger initial selections
@@ -79,6 +84,18 @@ func _on_speed_plus():
 		spawn()
 	update_target()
 
+func _on_camera_speed_minus():
+	current_camera_speed = max(0.1, current_camera_speed - 0.5)
+	if selected_target_motion != "" and selected_camera_motion != "":
+		spawn()
+	update_camera()
+
+func _on_camera_speed_plus():
+	current_camera_speed = min(5.0, current_camera_speed + 0.5)
+	if selected_target_motion != "" and selected_camera_motion != "":
+		spawn()
+	update_camera()
+
 func update_target():
 	if target_manager.current_target:
 		var mesh = target_manager.current_target.get_node("MeshInstance3D").mesh
@@ -87,9 +104,15 @@ func update_target():
 		target_manager.current_target.speed = current_speed
 		target_manager.current_target.spawn_rate = current_speed
 
+func update_camera():
+	if camera_controller:
+		camera_controller.speed = current_camera_speed
+
 func spawn():
 	camera_controller.camera_motion = selected_camera_motion
 	target_manager.start_level(selected_target_motion, current_speed, current_size, current_speed)
+	update_camera()
 
 func _on_start_pressed():
 	spawn()
+	update_camera()

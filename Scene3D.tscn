@@ -5,8 +5,10 @@
 [ext_resource type="Script" uid="uid://cjstgmeuselct" path="res://UIController.gd" id="4"]
 
 [sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="CeilingMaterial"]
+albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="Shader" id="GridShader"]
 code = "shader_type spatial;
@@ -32,7 +34,7 @@ shader_parameter/line_color = Color(0.5, 0.5, 0.5, 1)
 shader_parameter/bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Environment" id="Environment"]
-motion_blur_enabled = false
+motion_blur_enabled = true
 
 [node name="Scene" type="Node3D"]
 
@@ -143,6 +145,21 @@ layout_mode = 2
 text = "-"
 
 [node name="SpeedPlusButton" type="Button" parent="CanvasLayer/Control/VBoxContainer/SpeedHBox"]
+layout_mode = 2
+text = "+"
+
+[node name="CameraSpeedHBox" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer"]
+layout_mode = 2
+
+[node name="CameraSpeedLabel" type="Label" parent="CanvasLayer/Control/VBoxContainer/CameraSpeedHBox"]
+layout_mode = 2
+text = "Camera Speed"
+
+[node name="CameraSpeedMinusButton" type="Button" parent="CanvasLayer/Control/VBoxContainer/CameraSpeedHBox"]
+layout_mode = 2
+text = "-"
+
+[node name="CameraSpeedPlusButton" type="Button" parent="CanvasLayer/Control/VBoxContainer/CameraSpeedHBox"]
 layout_mode = 2
 text = "+"
 

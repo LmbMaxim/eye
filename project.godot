@@ -12,11 +12,18 @@ config_version=5
 
 config/name="eye"
 run/main_scene="res://Scene3D.tscn"
-run/max_fps=1000
 config/features=PackedStringArray("4.5", "Forward Plus")
+run/max_fps=1000
+run/delta_smoothing=false
 config/icon="res://icon.svg"
 
 [display]
 
 window/size/mode=2
+display_server/driver.linuxbsd="wayland"
 window/vsync/vsync_mode=0
+
+[rendering]
+
+anti_aliasing/quality/msaa_2d=2
+anti_aliasing/quality/msaa_3d=2
