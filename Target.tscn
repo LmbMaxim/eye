@@ -3,11 +3,11 @@
 [ext_resource type="Script" path="res://Target.gd" id="1"]
 
 [sub_resource type="SphereMesh" id="SphereMesh"]
-radius = 0.5
-height = 1.0
+radius = 0.01
+height = 0.02
 
 [sub_resource type="StandardMaterial3D" id="BallMaterial"]
-albedo_color = Color(1, 1, 0, 1)
+albedo_color = Color(1, 0, 0, 1)
 
 [node name="Target" type="Node3D"]
 script = ExtResource("1")

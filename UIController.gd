@@ -13,7 +13,7 @@ var camera_controller
 var selected_target_motion = ""
 var selected_camera_motion = ""
 var current_speed: float = 1.0
-var current_size: float = 1.0
+var current_size: float = 1.5
 
 func _ready():
 	target_manager = get_node("../../TargetManager")
@@ -56,13 +56,13 @@ func check_show_controls():
 		start_button.visible = true
 
 func _on_size_minus():
-	current_size = max(0.5, current_size - 0.5)
+	current_size = max(1.5, current_size - 1.0)
 	if selected_target_motion != "" and selected_camera_motion != "":
 		spawn()
 	update_target()
 
 func _on_size_plus():
-	current_size = min(2.0, current_size + 0.5)
+	current_size = min(12.0, current_size + 1.0)
 	if selected_target_motion != "" and selected_camera_motion != "":
 		spawn()
 	update_target()
@@ -81,10 +81,11 @@ func _on_speed_plus():
 
 func update_target():
 	if target_manager.current_target:
-		target_manager.current_target.size = current_size
+		var mesh = target_manager.current_target.get_node("MeshInstance3D").mesh
+		mesh.radius = current_size
+		mesh.height = current_size * 2
 		target_manager.current_target.speed = current_speed
 		target_manager.current_target.spawn_rate = current_speed
-		target_manager.current_target.get_node("MeshInstance3D").scale = Vector3(current_size, current_size, current_size)
 
 func spawn():
 	camera_controller.camera_motion = selected_camera_motion
