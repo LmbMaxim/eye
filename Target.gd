@@ -25,7 +25,7 @@ func _process(delta):
 			position.y = initial_position.y + sin(time * speed) * 2.5
 		"infinity":
 			position.x = initial_position.x + sin(time * speed) * 4.0
-			position.y = initial_position.y + sin(time * speed * 2) * 2.5
+			position.y = initial_position.y + sin(time * speed * 2) * 1.0
 		"circular":
 			position.x = initial_position.x + cos(time * speed) * 5
 			position.z = initial_position.z + sin(time * speed) * 5
