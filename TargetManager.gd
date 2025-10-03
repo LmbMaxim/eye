@@ -1,11 +1,11 @@
 extends Node
 
-@export var spawn_positions: Array[Vector3] = [Vector3(0, 5, 0)]
+@export var spawn_positions: Array[Vector3] = [Vector3(0, 10, 0)]
 
 var current_targets = []
 var current_target
 
-func spawn_target(motion_type: String, speed: float, size: float, spawn_rate: float = 1.0, position: Vector3 = Vector3(0, 5, 0)):
+func spawn_target(motion_type: String, speed: float, size: float, spawn_rate: float = 1.0, position: Vector3 = Vector3(0, 10, 0)):
 	var target_scene = load("res://Target.tscn")
 	var target = target_scene.instantiate()
 	target.motion_type = motion_type

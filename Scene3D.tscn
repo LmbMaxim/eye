@@ -3,12 +3,25 @@
 [ext_resource type="Script" uid="uid://ns0l53lfm7t" path="res://TargetManager.gd" id="2"]
 [ext_resource type="Script" uid="uid://bueqtidmxqw0o" path="res://CameraController.gd" id="3"]
 [ext_resource type="Script" uid="uid://cjstgmeuselct" path="res://UIController.gd" id="4"]
+[ext_resource type="Texture2D" path="res://textures/rubber_tiles_2k/textures/rubber_tiles_diff_2k.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/rubber_tiles_2k/textures/rubber_tiles_nor_gl_2k.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/rubber_tiles_2k/textures/rubber_tiles_arm_2k.png" id="7"]
 
 [sub_resource type="StandardMaterial3D" id="FloorMaterial"]
-albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("5")
+normal_texture = ExtResource("6")
+orm_texture = ExtResource("7")
+emission_energy = 0.05
+uv1_triplanar = true
+uv1_scale = Vector3(0.05, 0.05, 0.05)
 
 [sub_resource type="StandardMaterial3D" id="CeilingMaterial"]
-albedo_color = Color(0, 0, 0, 1)
+albedo_texture = ExtResource("5")
+normal_texture = ExtResource("6")
+orm_texture = ExtResource("7")
+emission_energy = 0.05
+uv1_triplanar = true
+uv1_scale = Vector3(0.05, 0.05, 0.05)
 
 [sub_resource type="Shader" id="GridShader"]
 code = "shader_type spatial;
@@ -28,10 +41,15 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="GridMaterial"]
 render_priority = 0
 shader = SubResource("GridShader")
-shader_parameter/grid_size = 10.0
+shader_parameter/grid_size = 20.0
 shader_parameter/line_width = 0.02
 shader_parameter/line_color = Color(0.5, 0.5, 0.5, 1)
 shader_parameter/bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Environment" id="Environment"]
+ambient_light_energy = 0.3
+ambient_light_color = Color(0.5, 0.5, 0.5, 1)
+motion_blur_enabled = true
 
 [sub_resource type="Environment" id="Environment"]
 motion_blur_enabled = true
@@ -42,7 +60,7 @@ motion_blur_enabled = true
 environment = SubResource("Environment")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 5, -8)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 10, -16)
 fov = 60.0
 script = ExtResource("3")
 
@@ -50,38 +68,39 @@ script = ExtResource("3")
 script = ExtResource("2")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.857213, -8.947102)
-light_energy = 10.0
-omni_range = 50.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.714426, -17.894204)
+light_energy = 30.0
+omni_range = 100.0
+shadow_enabled = true
 
 [node name="Floor" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
-size = Vector3(20, 0.1, 20)
+size = Vector3(40, 0.1, 40)
 material = SubResource("FloorMaterial")
 
 [node name="Ceiling" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.05, 0)
-size = Vector3(20, 0.1, 20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.05, 0)
+size = Vector3(40, 0.1, 40)
 material = SubResource("CeilingMaterial")
 
 [node name="BackWall" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -10.05)
-size = Vector3(20, 10, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -20.05)
+size = Vector3(40, 20, 0.1)
 material = SubResource("FloorMaterial")
 
 [node name="FrontWall" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 10.05)
-size = Vector3(20, 10, 0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 20.05)
+size = Vector3(40, 20, 0.1)
 material = SubResource("FloorMaterial")
 
 [node name="LeftWall" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.05, 5, 0)
-size = Vector3(0.1, 10, 20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.05, 10, 0)
+size = Vector3(0.1, 20, 40)
 material = SubResource("FloorMaterial")
 
 [node name="RightWall" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.05, 5, 0)
-size = Vector3(0.1, 10, 20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.05, 10, 0)
+size = Vector3(0.1, 20, 40)
 material = SubResource("FloorMaterial")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]

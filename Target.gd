@@ -20,27 +20,27 @@ func _process(delta):
 	time += delta
 	match motion_type:
 		"horizontal":
-			position.x = initial_position.x + sin(time * speed) * 4.0
+			position.x = initial_position.x + sin(time * speed) * 8.0
 		"vertical":
-			position.y = initial_position.y + sin(time * speed) * 2.5
+			position.y = initial_position.y + sin(time * speed) * 5.0
 		"infinity":
-			position.x = initial_position.x + sin(time * speed) * 4.0
-			position.y = initial_position.y + sin(time * speed * 2) * 1.0
+			position.x = initial_position.x + sin(time * speed) * 8.0
+			position.y = initial_position.y + sin(time * speed * 2) * 2.0
 		"circular":
-			position.x = initial_position.x + cos(time * speed) * 3.0
-			position.y = initial_position.y + sin(time * speed) * 3.0
+			position.x = initial_position.x + cos(time * speed) * 6.0
+			position.y = initial_position.y + sin(time * speed) * 6.0
 		"zigzag":
-			position.x = initial_position.x + sin(time * speed * 2) * 5
-			position.y = initial_position.y + sin(time * speed) * 3.0
+			position.x = initial_position.x + sin(time * speed * 2) * 10
+			position.y = initial_position.y + sin(time * speed) * 6.0
 		"random":
 			spawn_timer += delta
 			if spawn_timer > 1.0 / spawn_rate:
-				position = Vector3(randf_range(-9, 9), randf_range(0.5, 9.5), randf_range(-9, 9))
+				position = Vector3(randf_range(-18, 18), randf_range(1, 19), randf_range(-18, 18))
 				spawn_timer = 0.0
 		# Add more custom motions here
 		_:
 			pass  # Static
 
-	position.x = clamp(position.x, -4.0, 4.0)
-	position.y = clamp(position.y, 0.5, 8.0)
-	position.z = clamp(position.z, 0.0, 9.0)
+	position.x = clamp(position.x, -8.0, 8.0)
+	position.y = clamp(position.y, 1.0, 16.0)
+	position.z = clamp(position.z, 0.0, 18.0)
